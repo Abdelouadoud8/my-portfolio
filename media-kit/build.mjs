@@ -4,15 +4,15 @@
 import { copyFileSync, mkdirSync, readdirSync, writeFileSync } from "node:fs";
 import { web } from "./web.mjs";
 
-// Instagram followers per day (Sept 16 → Nov 26, 2026): social_stats.instagram_daily, then the app's SocialSnapshot
-const history = [1554, 1632, 2420, 2580, 4885, 5672, 6446, 7877, 8768, 9994, 11084, 11807, 12915, 13619, 14297, 15146, 15927, 20146, 21178, 22104, 23204, 23973, 24975, 26168, 26665, 27142, 27662, 28148, 28705, 29252, 33421, 35560, 36576, 37293, 37818, 38391, 39184, 41328, 43205, 43815, 44257, 44921, 45661, 48096, 65910, 73299, 77766, 80902, 81878, 85407, 87344, 90462, 92715, 94145, 95166, 96173, 98553, 101943, 105911, 107766, 110098, 111488, 112627, 114221, 115456, 117294, 118618, 119721, 121584, 123447, 125316, 125993];
+// Instagram followers per day (Sept 16 → Dec 8, 2026): social_stats.instagram_daily, then the app's SocialSnapshot
+const history = [1554, 1632, 2420, 2580, 4885, 5672, 6446, 7877, 8768, 9994, 11084, 11807, 12915, 13619, 14297, 15146, 15927, 20146, 21178, 22104, 23204, 23973, 24975, 26168, 26665, 27142, 27662, 28148, 28705, 29252, 33421, 35560, 36576, 37293, 37818, 38391, 39184, 41328, 43205, 43815, 44257, 44921, 45661, 48096, 65910, 73299, 77766, 80902, 81878, 85407, 87344, 90462, 92715, 94145, 95166, 96173, 98553, 101943, 105911, 107766, 110098, 111488, 112627, 114221, 115456, 117294, 118618, 119721, 121584, 123447, 125316, 126694, 128266, 130171, 131760, 132459, 134045, 134906, 136072, 137401, 138167, 138697, 139286, 139470];
 // Facebook followers per day, same days (app SocialSnapshot; Sept 16 = Sept 17 reading, Oct 17 interpolated)
-const fbHistory = [820, 820, 820, 820, 820, 820, 820, 820, 820, 820, 820, 820, 820, 820, 820, 820, 1236, 9930, 10047, 12403, 12855, 14235, 14972, 20111, 23644, 27948, 30019, 33295, 35029, 38465, 40294, 41182, 42070, 43208, 43529, 44354, 45208, 46949, 47768, 48596, 49531, 51312, 52091, 52544, 57044, 59037, 60677, 61146, 61230, 61635, 61942, 62140, 62411, 62577, 62992, 64258, 65816, 67047, 67947, 68480, 74770, 75574, 76012, 76219, 76437, 76693, 76878, 76993, 77052, 77154, 77359, 77398];
+const fbHistory = [820, 820, 820, 820, 820, 820, 820, 820, 820, 820, 820, 820, 820, 820, 820, 820, 1236, 9930, 10047, 12403, 12855, 14235, 14972, 20111, 23644, 27948, 30019, 33295, 35029, 38465, 40294, 41182, 42070, 43208, 43529, 44354, 45208, 46949, 47768, 48596, 49531, 51312, 52091, 52544, 57044, 59037, 60677, 61146, 61230, 61635, 61942, 62140, 62411, 62577, 62992, 64258, 65816, 67047, 67947, 68480, 74770, 75574, 76012, 76219, 76437, 76693, 76878, 76993, 77052, 77154, 77359, 77419, 77468, 77528, 77573, 77606, 77661, 77715, 77729, 77781, 77913, 77980, 78054, 78078];
 
 const reels = [
-  { img: "DfFyWD6o7N2", views: "2.3M", likes: "92.3K", comments: "20.5K" },
-  { img: "DeAX6mpotb8", views: "1.2M", likes: "36K", comments: "6.2K" },
-  { img: "Dehq6UyITam", views: "255K", likes: "9.9K", comments: "4.6K" },
+  { img: "DfFyWD6o7N2", views: "2.5M", likes: "95.3K", comments: "21.8K" },
+  { img: "DeAX6mpotb8", views: "1.3M", likes: "38K", comments: "6.9K" },
+  { img: "Dehq6UyITam", views: "262K", likes: "10K", comments: "4.8K" },
 ];
 
 // Phosphor duotone paths, same icons as components/icons/ on the website
@@ -43,11 +43,11 @@ function chart() {
   return `<svg viewBox="0 0 ${W} ${H}" class="chart"><defs><linearGradient id="g" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#e63946" stop-opacity=".28"/><stop offset="1" stop-color="#e63946" stop-opacity="0"/></linearGradient></defs>${grid.join("")}<path d="${area}" fill="url(#g)"/><polyline points="${line}" fill="none" stroke="#e63946" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/><circle cx="${lx}" cy="${ly}" r="4.5" fill="#e63946" stroke="#fff" stroke-width="2"/></svg>`;
 }
 
-// Age groups of Instagram followers (Meta API, Nov 26, 2026)
+// Age groups of Instagram followers (Meta API, Dec 8, 2026)
 const ages = [["13–17", 10], ["18–24", 38], ["25–34", 32], ["35+", 20]];
 
-// Women / men among Instagram followers (Meta API, Nov 26, 2026)
-const gender = [49, 51];
+// Women / men among Instagram followers (Meta API, Dec 8, 2026)
+const gender = [48, 52];
 
 const ltr = (s) => `<bdi dir="ltr">${s}</bdi>`;
 
@@ -63,12 +63,12 @@ const L = {
       ["My journey", "from a 17.12/20 BAC to computer science at ESI, then studying and working in France as a software engineer."],
       ["Engineer life", "my daily life as a software engineer living alone: work, gym, cooking and the discipline behind it all."],
     ],
-    s1: "Followers & growth", followers: "203K", followersLabel: "followers on Instagram + Facebook",
-    platforms: [["instagram", "126K"], ["facebook", "77.4K"]],
-    s1stats: [["+124K", "new Instagram followers in 71 days"], ["~1,750", "new followers every day"], ["×81", "Instagram growth since Sept 16"]],
-    chartTitle: "Instagram followers", chartFrom: "Sept 16 · 1.5K", chartTo: "Nov 26 · 126K",
-    s2: "Views far above my follower count", big2: "14.1M", big2Label: "views in the last 30 days", views2: [["instagram", "9.2M"], ["facebook", "4.8M"]],
-    s2stats: [["×19", "views vs followers on my top reel"], ["1.64M", "interactions in 30 days"], ["97%", "of accounts reached don't follow me yet"], ["13.3%", "engagement rate · 597K saves · 438K shares"]],
+    s1: "Followers & growth", followers: "218K", followersLabel: "followers on Instagram + Facebook",
+    platforms: [["instagram", "139K"], ["facebook", "78.1K"]],
+    s1stats: [["+138K", "new Instagram followers in 83 days"], ["~1,660", "new followers every day"], ["×90", "Instagram growth since Sept 16"]],
+    chartTitle: "Instagram followers", chartFrom: "Sept 16 · 1.5K", chartTo: "Dec 8 · 139K",
+    s2: "Views far above my follower count", big2: "8.4M", big2Label: "views in the last 30 days", views2: [["instagram", "6.1M"], ["facebook", "2.4M"]],
+    s2stats: [["×18", "views vs followers on my top reel"], ["1.83M", "interactions in 30 days"], ["96%", "of accounts reached don't follow me yet"], ["13.1%", "engagement rate · 655K saves · 487K shares"]],
     views: "views",
     s3: "Audience", dzLabel: "of my audience is in Algeria<br>Top city: Algiers", ageTitle: "Age", ageHead: "70% are 18–34 years old", countries: [["Algeria", 84], ["Morocco & Tunisia", 6], ["Other countries", 10]],
     gender: ["Women", "Men"],
@@ -76,7 +76,7 @@ const L = {
     formats: ["Product presentation reel", "Step-by-step app tutorial", "Stories with link", "Promo code / affiliate"],
     pitch: "After studying your brand, I see many ways to collaborate where we both win.",
     cta: "Looking for collaborations",
-    note: "Data from Instagram & Facebook Insights · November 26, 2026",
+    note: "Data from Instagram & Facebook Insights · December 8, 2026",
   },
   fr: {
     lang: "fr", dir: "ltr", file: "Media-Kit-FR",
@@ -89,12 +89,12 @@ const L = {
       ["Mon parcours", "du bac à 17,12/20 à l'ESI en informatique, puis études et travail en France comme ingénieur logiciel."],
       ["Vie d'ingénieur", "mon quotidien d'ingénieur logiciel qui vit seul : travail, sport, cuisine et la discipline qui va avec."],
     ],
-    s1: "Abonnés & croissance", followers: "203K", followersLabel: "abonnés sur Instagram + Facebook",
-    platforms: [["instagram", "126K"], ["facebook", "77,4K"]],
-    s1stats: [["+124K", "nouveaux abonnés Instagram en 71 jours"], ["~1 750", "nouveaux abonnés par jour"], ["×81", "de croissance depuis le 16 sept."]],
-    chartTitle: "Abonnés Instagram", chartFrom: "16 sept. · 1,5K", chartTo: "26 nov. · 126K",
-    s2: "Des vues bien au-dessus de mon nombre d'abonnés", big2: "14,1M", big2Label: "de vues sur les 30 derniers jours", views2: [["instagram", "9,2M"], ["facebook", "4,8M"]],
-    s2stats: [["×19", "vues / abonnés sur mon meilleur reel"], ["1,64M", "interactions en 30 jours"], ["97%", "des comptes atteints ne me suivent pas encore"], ["13,3%", "d'engagement · 597K enregistrements · 438K partages"]],
+    s1: "Abonnés & croissance", followers: "218K", followersLabel: "abonnés sur Instagram + Facebook",
+    platforms: [["instagram", "139K"], ["facebook", "78,1K"]],
+    s1stats: [["+138K", "nouveaux abonnés Instagram en 83 jours"], ["~1 660", "nouveaux abonnés par jour"], ["×90", "de croissance depuis le 16 sept."]],
+    chartTitle: "Abonnés Instagram", chartFrom: "16 sept. · 1,5K", chartTo: "8 déc. · 139K",
+    s2: "Des vues bien au-dessus de mon nombre d'abonnés", big2: "8,4M", big2Label: "de vues sur les 30 derniers jours", views2: [["instagram", "6,1M"], ["facebook", "2,4M"]],
+    s2stats: [["×18", "vues / abonnés sur mon meilleur reel"], ["1,83M", "interactions en 30 jours"], ["96%", "des comptes atteints ne me suivent pas encore"], ["13,1%", "d'engagement · 655K enregistrements · 487K partages"]],
     views: "vues",
     s3: "Audience", dzLabel: "de mon audience est en Algérie<br>1re ville : Alger", ageTitle: "Âge", ageHead: "70% ont entre 18 et 34 ans", countries: [["Algérie", 84], ["Maroc & Tunisie", 6], ["Autres pays", 10]],
     gender: ["Femmes", "Hommes"],
@@ -102,7 +102,7 @@ const L = {
     formats: ["Reel de présentation produit", "Tuto pas à pas de votre appli", "Stories avec lien", "Code promo / affiliation"],
     pitch: "Après avoir étudié votre marque, je vois de nombreuses façons de collaborer où chacun y gagne.",
     cta: "Ouvert aux collaborations",
-    note: "Données Instagram & Facebook Insights · 26 novembre 2026",
+    note: "Données Instagram & Facebook Insights · 8 décembre 2026",
   },
   dz: {
     lang: "ar-DZ", dir: "rtl", file: "Media-Kit-Darja",
@@ -115,13 +115,13 @@ const L = {
       ["المشوار تاعي", `من الباك بـ ${ltr("17.12")}، للإعلام الآلي في ${ltr("ESI")}، حتى للقراية و الخدمة في فرانسا كمهندس برمجيات.`],
       ["حياة مهندس", "يومياتي كمهندس برمجيات عايش وحدي: الخدمة، الجيم، الطياب و الانضباط اللي يلزم."],
     ],
-    s1: "المتابعين و النمو", followers: "203K", followersLabel: "متابع على Instagram و Facebook",
-    platforms: [["instagram", "126K"], ["facebook", "77.4K"]],
-    s1stats: [["+124K", "متابع جديد على Instagram في 71 يوم"], ["~1,750", "متابع جديد كل نهار"], ["×81", "زادو المتابعين من 16 سبتمبر"]],
+    s1: "المتابعين و النمو", followers: "218K", followersLabel: "متابع على Instagram و Facebook",
+    platforms: [["instagram", "139K"], ["facebook", "78.1K"]],
+    s1stats: [["+138K", "متابع جديد على Instagram في 83 يوم"], ["~1,660", "متابع جديد كل نهار"], ["×90", "زادو المتابعين من 16 سبتمبر"]],
     chartTitle: "المتابعين على Instagram",
-    chartFrom: `16 سبتمبر · ${ltr("1.5K")}`, chartTo: `26 نوفمبر · ${ltr("126K")}`,
-    s2: "المشاهدات تاعي فايتين بزاف عدد المتابعين", big2: "14.1M", big2Label: "مشاهدة في آخر 30 يوم", views2: [["instagram", "9.2M"], ["facebook", "4.8M"]],
-    s2stats: [["×19", "مشاهدات أحسن ريل مقارنة بعدد المتابعين"], ["1.64M", "تفاعل في 30 يوم"], ["97%", "من الحسابات لي وصلهم المحتوى مازال ما تابعونيش"], ["13.3%", `نسبة التفاعل · ${ltr("597K")} حفظ · ${ltr("438K")} بارطاج`]],
+    chartFrom: `16 سبتمبر · ${ltr("1.5K")}`, chartTo: `8 ديسمبر · ${ltr("139K")}`,
+    s2: "المشاهدات تاعي فايتين بزاف عدد المتابعين", big2: "8.4M", big2Label: "مشاهدة في آخر 30 يوم", views2: [["instagram", "6.1M"], ["facebook", "2.4M"]],
+    s2stats: [["×18", "مشاهدات أحسن ريل مقارنة بعدد المتابعين"], ["1.83M", "تفاعل في 30 يوم"], ["96%", "من الحسابات لي وصلهم المحتوى مازال ما تابعونيش"], ["13.1%", `نسبة التفاعل · ${ltr("655K")} حفظ · ${ltr("487K")} بارطاج`]],
     views: "مشاهدة",
     s3: "الجمهور", dzLabel: "من الجمهور تاعي ساكن في الجزائر<br>أول مدينة: الجزائر العاصمة", ageTitle: "العمر", ageHead: `${ltr("70%")} عمرهم بين 18 و 34 سنة`, countries: [["الجزائر", 84], ["المغرب و تونس", 6], ["بلدان أخرى", 10]],
     gender: ["نساء", "رجال"],
@@ -129,7 +129,7 @@ const L = {
     formats: ["ريل نقدّم فيه المنتوج تاعكم", "Tutorial خطوة بخطوة على التطبيق تاعكم", "ستوريات مع لينك", "كود برومو / أفلييت"],
     pitch: "بعد ما درست البراند تاعكم، نشوف بلي كاين بزاف طرق باش نتعاونو بطريقة لي تربح الطرفين.",
     cta: "نحوّس على تعاونات",
-    note: `الأرقام من ${ltr("Instagram & Facebook Insights")} · 26 نوفمبر 2026`,
+    note: `الأرقام من ${ltr("Instagram & Facebook Insights")} · 8 ديسمبر 2026`,
   },
 };
 
