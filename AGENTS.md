@@ -218,8 +218,9 @@ Everything is in `data/links/links.ts`:
   `components/trainings/section-nav.tsx` = sticky section links on the right (lg+) / sticky chip row on phones,
   highlights the section being read; a new section needs an `id` + an entry in the page's `sections` list.
 - Free guides (2026-11-11): `freeResources` in data/links/links.ts = cards right after the total followers block
-  (`components/links/free-resource-card.tsx`: icon + title only, title stays Arabic/RTL in every language, opens in a
-  new tab). First one: the Notion guide "تحويل أي كتاب إلى كتاب تفاعلي 3D". Click event
+  (`components/links/free-resource-card.tsx`: icon + title, opens in a new tab). Darja shows the Arabic `title` (RTL);
+  /en and /fr show `titles.en|fr` (LTR) with a "Free guide · in Arabic" line (`ui[locale].links.guideInArabic`), or
+  the Arabic title when there is no translation. First one: the Notion guide "تحويل أي كتاب إلى كتاب تفاعلي 3D". Click event
   `free-resource-click` {resource, location: links}, in `LINKS_CLICK_EVENTS` (tracked even while /links is paused).
   Empty array hides the block.
 - Total followers block under the profile (`components/links/total-followers.tsx`): sum of every visible link's
@@ -265,7 +266,9 @@ texts in `media-kit/build.mjs`, run `./media-kit/render.sh`, commit `public/medi
   (`components/trainings/waitlist-sticky-bar.tsx`: waitlistBadge + price when it is an amount, "سجّلني") opens the
   same popup through the window event `waitlist:open` (`WAITLIST_OPEN_EVENT`); it hides while #waitlist is on screen.
   `training-waitlist-open` carries {training, location: section | sticky-bar}. ai-essentials has no `platform` any
-  more (recorded course), so the "المكان" fact is hidden; the training's `oldPrice` is struck through in the price fact. Without Turnstile keys the form works with no captcha.
+  more (recorded course), so the "المكان" fact is hidden; the "كيفاش تسجل" button (Telegram sign-up steps) only
+  shows while a session can be booked; texts say "دورة مسجّلة" instead of live sessions (2026-12-24, /links row,
+  FAQ, 1:1 comparison; the 1:1 call itself stays a live Google Meet); the training's `oldPrice` is struck through in the price fact. Without Turnstile keys the form works with no captcha.
 - `POST /api/waitlist` checks, in order: same Origin as Host (403), body ≤ 4 KB, honeypot `website` (fake success),
   fill time ≥ 3 s, validation (name letters only, email, phone → digits with optional +, 8-15 digits), known training
   with `waitlist`, 3 tries / 10 min per IP (in memory), Turnstile siteverify (production also checks action

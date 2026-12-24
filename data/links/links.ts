@@ -15,16 +15,22 @@ export const freeResources: FreeResource[] = [
   {
     id: "style-analysis",
     title: "برومبت style analysis باطل ب chatgpt",
+    titles: { en: "Free style analysis prompt for ChatGPT", fr: "Prompt gratuit d'analyse de style pour ChatGPT" },
     href: "https://app.notion.com/p/42012db82f6a814fadebe2e6e0f385b2",
   },
   {
     id: "book-3d",
     title: "تحويل أي كتاب إلى كتاب تفاعلي 3D",
+    titles: { en: "Turn any book into an interactive 3D book", fr: "Transformer n'importe quel livre en livre interactif 3D" },
     href: "https://app.notion.com/p/41512db82f6a81ec8f30f5c093bca8be",
   },
   {
     id: "scholarships",
     title: "قائمة البلدان و الجامعات التي تعطي منح للدراسة في الخارج",
+    titles: {
+      en: "Countries and universities offering scholarships to study abroad",
+      fr: "Pays et universités qui offrent des bourses pour étudier à l'étranger",
+    },
     href: "https://abdelouadoudmahdaoui.notion.site/44012db82f6a81c090b1ffd54822ddf4",
   },
 ];

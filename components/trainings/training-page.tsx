@@ -252,7 +252,7 @@ export default async function TrainingPageContent({ id, locale }: { id: string; 
           )}
 
           {/* How registration works: a button that opens the steps in a popup */}
-          <RegistrationDialog trainingId={id} steps={registrationSteps} locale={locale} />
+          {pushedSession && <RegistrationDialog trainingId={id} steps={registrationSteps} locale={locale} />}
 
           {/* The "طرق الدفع" section was removed on 2026-11-25: the payment methods are a key fact on top now */}
 

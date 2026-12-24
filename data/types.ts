@@ -249,7 +249,9 @@ type Service = {
 // Free resource pinned at the top of /links (e.g. a Notion guide). Title stays in the guide's language.
 type FreeResource = {
   id: string; // analytics key (free-resource-click {resource})
-  title: string;
+  title: string; // Darja / Arabic (the guides are in Arabic)
+  // Title on /en/links and /fr/links (falls back to the Arabic title)
+  titles?: { en?: string; fr?: string };
   href: string;
 };
 

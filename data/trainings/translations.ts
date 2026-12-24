@@ -38,7 +38,7 @@ export const trainingTranslations: Record<PrefixedLocale, Record<string, Trainin
         "Done! You're on the waiting list. You'll be among the first to know when the recorded course is out.",
       title: "From zero to pro with AI, with Ouadoud in 2 hours",
       description:
-        "Two full hours where I teach you everything you need to know about AI: what it is, how to use it to make your life easier, and even how to earn money with it. The session is taught in Algerian Darja.",
+        "Two full hours where I teach you everything you need to know about AI: what it is, how to use it to make your life easier, and even how to earn money with it. The course is taught in Algerian Darja.",
       time: "2 hours",
       price: "Paid course",
       level: "Beginners",
@@ -82,7 +82,7 @@ export const trainingTranslations: Record<PrefixedLocale, Record<string, Trainin
           title: "How to talk to AI tools: prompt engineering",
           points: [
             "Learn prompt engineering: how to write the best prompt to get the best possible result",
-            "Live practice together on everyday examples in ChatGPT and Gemini",
+            "Step-by-step practice on everyday examples in ChatGPT and Gemini",
             "Learn how to use Claude, ChatGPT and Gemini to make any task easier",
           ],
         },
@@ -108,13 +108,12 @@ export const trainingTranslations: Record<PrefixedLocale, Record<string, Trainin
           answer: "No, the course is for beginners. If you can use a phone or a computer, that's enough.",
         },
         {
-          question: "Why are the seats limited?",
-          answer:
-            "Small groups give everyone a better chance to learn: you can ask as many questions as you want, everyone gets an answer and we practise together.",
+          question: "Is the course live?",
+          answer: "No, it's a recorded video course: watch it whenever you want, at your own pace, and come back to it any time.",
         },
         {
-          question: "What if I paid and can't attend?",
-          answer: "No problem: we move you to the next session at no extra cost.",
+          question: "When will the course be out?",
+          answer: "It's being filmed. Join the waiting list to be among the first to know when it's out.",
         },
       ],
     },
@@ -128,7 +127,7 @@ export const trainingTranslations: Record<PrefixedLocale, Record<string, Trainin
         "C'est fait ! Tu es sur la liste d'attente. Tu seras parmi les premiers prévenus de la sortie de la formation enregistrée.",
       title: "De zéro à pro avec l'IA, avec Ouadoud en 2 heures",
       description:
-        "Deux heures complètes pour t'apprendre tout ce qu'il faut savoir sur l'intelligence artificielle : ce que c'est, comment l'utiliser pour te simplifier la vie, et même comment gagner de l'argent avec. La session se déroule en darija algérienne.",
+        "Deux heures complètes pour t'apprendre tout ce qu'il faut savoir sur l'intelligence artificielle : ce que c'est, comment l'utiliser pour te simplifier la vie, et même comment gagner de l'argent avec. La formation est en darija algérienne.",
       time: "2 heures",
       price: "Formation payante",
       level: "Débutants",
@@ -172,7 +171,7 @@ export const trainingTranslations: Record<PrefixedLocale, Record<string, Trainin
           title: "Comment parler aux outils d'IA : le prompt engineering",
           points: [
             "Apprendre le prompt engineering : écrire le meilleur prompt pour obtenir le meilleur résultat possible",
-            "Pratique en direct ensemble sur des exemples du quotidien dans ChatGPT et Gemini",
+            "Pratique pas à pas sur des exemples du quotidien dans ChatGPT et Gemini",
             "Apprendre à utiliser Claude, ChatGPT et Gemini pour te faciliter n'importe quelle tâche",
           ],
         },
@@ -199,13 +198,12 @@ export const trainingTranslations: Record<PrefixedLocale, Record<string, Trainin
             "Non, la formation est pour les débutants. Si tu sais utiliser un téléphone ou un ordinateur, ça suffit.",
         },
         {
-          question: "Pourquoi les places sont limitées ?",
-          answer:
-            "Les petits groupes donnent à chacun plus de chances d'apprendre : tu poses toutes tes questions, tout le monde a une réponse et on pratique ensemble.",
+          question: "La formation est-elle en direct ?",
+          answer: "Non, c'est une formation vidéo enregistrée : tu la regardes quand tu veux, à ton rythme, et tu y reviens à tout moment.",
         },
         {
-          question: "Et si j'ai payé mais je ne peux pas venir ?",
-          answer: "Pas de souci : on te place sur la session suivante, sans payer à nouveau.",
+          question: "Quand sort la formation ?",
+          answer: "Elle est en cours de tournage. Inscris-toi sur la liste d'attente pour être parmi les premiers prévenus de sa sortie.",
         },
       ],
     },

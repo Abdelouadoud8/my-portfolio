@@ -76,7 +76,7 @@ export default async function LinksPageContent({ locale }: { locale: Locale }) {
           {freeResources.length > 0 && (
             <div className="flex flex-col gap-3">
               {freeResources.map((resource) => (
-                <FreeResourceCard key={resource.id} resource={resource} />
+                <FreeResourceCard key={resource.id} resource={resource} locale={locale} />
               ))}
             </div>
           )}

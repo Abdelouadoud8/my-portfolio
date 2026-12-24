@@ -46,7 +46,7 @@ export const serviceTranslations: Record<PrefixedLocale, Record<string, ServiceT
       notFor: [
         "You want someone to do the work for you",
         "You're looking for a magic fix or a guaranteed result",
-        "You want to learn the basics from scratch: the group course suits you better",
+        "You want to learn the basics from scratch: the recorded course suits you better",
       ],
       honestNote:
         "This is paid personal help, not a shortcut. A lot of this information is free online and from people with more experience than me. What you pay for is my time and attention: I study your case, prepare, and work on it with you. Don't pay if the price puts you under pressure.",
@@ -58,7 +58,7 @@ export const serviceTranslations: Record<PrefixedLocale, Record<string, ServiceT
         {
           question: "What's the difference with the course?",
           answer:
-            "The course is a group session that teaches the basics. The private session is only for you: we work on your exact case and you leave with a written plan.",
+            "The course is a recorded video course that teaches the basics. The private session is only for you: we work on your exact case and you leave with a written plan.",
         },
         {
           question: "Can the session be in French or English?",
@@ -164,7 +164,7 @@ export const serviceTranslations: Record<PrefixedLocale, Record<string, ServiceT
       notFor: [
         "Tu veux que quelqu'un fasse le travail à ta place",
         "Tu cherches une solution miracle ou un résultat garanti",
-        "Tu veux apprendre les bases de zéro : la formation de groupe te convient mieux",
+        "Tu veux apprendre les bases de zéro : la formation enregistrée te convient mieux",
       ],
       honestNote:
         "C'est une aide personnelle payante, pas un raccourci. Beaucoup de ces informations sont gratuites en ligne et auprès de personnes plus expérimentées que moi. Ce que tu paies, c'est mon temps et mon attention : j'étudie ton cas, je prépare et je travaille dessus avec toi. Ne paie pas si le prix te met en difficulté.",
@@ -176,7 +176,7 @@ export const serviceTranslations: Record<PrefixedLocale, Record<string, ServiceT
         {
           question: "Quelle différence avec la formation ?",
           answer:
-            "La formation est une session de groupe qui enseigne les bases. La session privée est juste pour toi : on travaille sur ton cas précis et tu repars avec un plan écrit.",
+            "La formation est une formation vidéo enregistrée qui enseigne les bases. La session privée est juste pour toi : on travaille sur ton cas précis et tu repars avec un plan écrit.",
         },
         {
           question: "La session peut être en français ou en anglais ?",
