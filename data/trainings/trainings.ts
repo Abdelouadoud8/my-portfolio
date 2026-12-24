@@ -11,14 +11,21 @@ export const trainings: Training[] = [
       "ساعتين كاملين راح نعلمك فيهم كامل واش تحتاج تعرف على الذكاء الإصطناعي، واش هو الذكاء الإصطناعي؟ كيفاش تستخدمو باش تسهل حياتك؟ و حتى كيفاش تدخل بيه دراهم",
     date: "ثلاث حصص مفتوحة",
     time: "ساعتين",
-    // Free Google accounts cut group calls at 60 min: a 2-hour session needs Google Workspace / Google One
-    platform: "Google Meet",
-    badge: "دورة للمبتدئين",
+    // No platform (2026-12-24): the course becomes a recorded video course, so the "المكان" fact is hidden
     price: "دورة مدفوعة",
     level: "مبتدئين",
     maxParticipants: "20-25",
     // "لمن هاد التكوين؟": who it's for and what you need, summed up in a few ticks (hidden for now: hideAudience)
     hideAudience: true,
+    // No offer card on /links while no session is planned (the training page still shows the done sessions)
+    hideOnLinks: true,
+    // Waiting list form on the training page (2026-12-24): list it with automations/training-bot/waitlist.mjs
+    waitlist: true,
+    // The course becomes a filmed, recorded course (2026-12-24): shown above the waiting list button
+    waitlistBadge: "قريبا · دورة مسجّلة",
+    waitlistIntro:
+      "الدورة راح تولّي مسجّلة بالفيديو: نصوّرها و تقدر تتفرج فيها وقتما تحب، بالسرعة تاعك، و ترجعلها كل ما تحتاج. الحصص المباشرة كملت، و النسخة المسجّلة راهي في الطريق. سجّل في قائمة الانتظار و تكون من الأوائل لي يعرفو كي تخرج.",
+    waitlistSuccess: "تم! راك في قائمة الانتظار، و تكون من الأوائل لي نخبروهم كي تخرج الدورة المسجّلة.",
     audience: [
       "للمبتدئين: لي حاب يفهم الذكاء الإصطناعي و يستعملو صح",
       "للطلبة و الخدامين لي حابين يربحو الوقت، و لي حاب يدخل بيه دراهم",
@@ -30,10 +37,12 @@ export const trainings: Training[] = [
       "حاب خطة على حسابك: الحصة الخاصة 1:1 خير ليك",
     ],
     // seatsLeft is the fallback: once telegramBot is set, the page shows the bot's live count (paid + held seats).
-    // seatsLeft 0 shows "مكتملة". Keep sessions in date order.
+    // seatsLeft 0 shows "مكتملة", `done: true` shows "تمّت" (session took place, no booking). Keep sessions in date order.
+    // All three took place (last one 12 Dec): all done, booking closed, offer card off /links (2026-12-24).
     sessions: [
       {
         id: "2026-11-07",
+        done: true,
         date: "السبت 7 نوفمبر",
         day: "2026-11-07",
         time: "20:00 - 22:00",
@@ -45,6 +54,7 @@ export const trainings: Training[] = [
       {
         // id = the bot's key (first planned date), kept when the date moves: never change it
         id: "2026-11-28",
+        done: true,
         // Closed and shown as full ("مكتملة") on the website since the session took place (2026-11-21)
         displaySeatsLeft: 0,
         date: "السبت 21 نوفمبر",
@@ -57,6 +67,7 @@ export const trainings: Training[] = [
       },
       {
         id: "2026-12-12",
+        done: true,
         // Shown on the website only (2026-11-23); the bot keeps its real count and never shows it
         displaySeatsLeft: 14,
       // 990 DA offer ends Saturday 28 Nov at 01:00 Algiers time (countdown on the website, set 2026-11-25)
@@ -64,7 +75,7 @@ export const trainings: Training[] = [
         date: "السبت 12 ديسمبر",
         day: "2026-12-12",
         time: "20:00 - 22:00",
-        bookingOpen: true,
+        // Booking closed: the session took place on 12 Dec
         seats: 25,
         seatsLeft: 25,
         price: "990 DA",

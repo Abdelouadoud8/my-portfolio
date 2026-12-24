@@ -100,7 +100,7 @@ export default function SessionCards({
       >
         <div className="absolute -top-3 start-4 flex gap-1.5">
           {full ? (
-            <Badge muted>{t.full}</Badge>
+            <Badge muted>{session.done ? t.done : t.full}</Badge>
           ) : (
             <>
               {discount && (

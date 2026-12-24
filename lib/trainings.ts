@@ -10,8 +10,11 @@ export async function withLiveSeats(training: Training): Promise<TrainingSession
   const live = training.telegramBot ? await getLiveSeats(training.id) : undefined;
   return sessions.map((session) => ({
     ...session,
-    // displaySeatsLeft (fixed number for the website) > the bot's live count > the data file's seatsLeft
-    seatsLeft: session.displaySeatsLeft ?? live?.[`${training.id}_${session.id}`] ?? session.seatsLeft,
+    // Done sessions count as full (no booking). Else displaySeatsLeft (fixed number for the website) > the bot's
+    // live count > the data file's seatsLeft
+    seatsLeft: session.done
+      ? 0
+      : (session.displaySeatsLeft ?? live?.[`${training.id}_${session.id}`] ?? session.seatsLeft),
   }));
 }
 

@@ -22,17 +22,24 @@ type TrainingText = Partial<
     | "paymentMethods"
     | "program"
     | "faq"
+    | "waitlistBadge"
+    | "waitlistIntro"
+    | "waitlistSuccess"
   >
 >;
 
 export const trainingTranslations: Record<PrefixedLocale, Record<string, TrainingText>> = {
   en: {
     "ai-essentials": {
+      waitlistBadge: "Coming soon · Recorded course",
+      waitlistIntro:
+        "This course is becoming a recorded video course: I'm filming it so you can watch it whenever you want, at your own pace, and come back to it any time. The live sessions are over and the recorded version is on its way. Join the waiting list to be among the first to know when it's out.",
+      waitlistSuccess:
+        "Done! You're on the waiting list. You'll be among the first to know when the recorded course is out.",
       title: "From zero to pro with AI, with Ouadoud in 2 hours",
       description:
         "Two full hours where I teach you everything you need to know about AI: what it is, how to use it to make your life easier, and even how to earn money with it. The session is taught in Algerian Darja.",
       time: "2 hours",
-      badge: "Beginner course",
       price: "Paid course",
       level: "Beginners",
       audience: [
@@ -114,11 +121,15 @@ export const trainingTranslations: Record<PrefixedLocale, Record<string, Trainin
   },
   fr: {
     "ai-essentials": {
+      waitlistBadge: "Bientôt · Formation enregistrée",
+      waitlistIntro:
+        "Cette formation devient une formation vidéo enregistrée : je la filme pour que tu puisses la regarder quand tu veux, à ton rythme, et y revenir à tout moment. Les sessions en direct sont terminées et la version enregistrée arrive. Inscris-toi sur la liste d'attente pour être parmi les premiers prévenus de sa sortie.",
+      waitlistSuccess:
+        "C'est fait ! Tu es sur la liste d'attente. Tu seras parmi les premiers prévenus de la sortie de la formation enregistrée.",
       title: "De zéro à pro avec l'IA, avec Ouadoud en 2 heures",
       description:
         "Deux heures complètes pour t'apprendre tout ce qu'il faut savoir sur l'intelligence artificielle : ce que c'est, comment l'utiliser pour te simplifier la vie, et même comment gagner de l'argent avec. La session se déroule en darija algérienne.",
       time: "2 heures",
-      badge: "Formation pour débutants",
       price: "Formation payante",
       level: "Débutants",
       audience: [

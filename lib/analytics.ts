@@ -25,6 +25,10 @@ export const EVENTS = {
   trainingSignupClick: "training-signup-click",
   trainingQuestionClick: "training-question-click",
   trainingRegistrationHelpClick: "training-registration-help-click",
+  // Waiting list form on the training page {training, status: success | <error code>}
+  trainingWaitlistSubmit: "training-waitlist-submit",
+  // Waiting list button that opens the popup {training, location: section | sticky-bar}
+  trainingWaitlistOpen: "training-waitlist-open",
   serviceDetailsClick: "service-details-click",
   serviceRequestClick: "service-request-click",
   freeResourceClick: "free-resource-click",

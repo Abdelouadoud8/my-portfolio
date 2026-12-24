@@ -163,6 +163,11 @@
   body {
     @apply bg-background text-foreground;
   }
+  /* Tailwind v4 dropped the pointer cursor on buttons (preflight now leaves cursor: default): put it back */
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
 }
 
 /* Blog: Arabic article text (IBM Plex Sans Arabic, loaded in app/blog/layout.tsx) */

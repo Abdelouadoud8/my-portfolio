@@ -132,6 +132,8 @@ type TrainingSession = {
   displaySeatsLeft?: number;
   // Not shown on the website (cards, /links, price box) while true; the bot keeps it (closed unless bookingOpen)
   hidden?: boolean;
+  // The session took place: its card shows a "done" badge, no booking (counted as full everywhere)
+  done?: boolean;
   // Booking open: the "تسجيل" button opens the Telegram bot (training's telegramBot) on this session
   bookingOpen?: boolean;
   // Register link for this date that overrides the bot (e.g. a form); falls back to the training's signupHref
@@ -163,6 +165,8 @@ type Training = {
   badge?: string;
   // Details page only: every field below is optional, its block is hidden when missing/empty
   price?: string;
+  // Struck-through price next to `price` in the price fact (when no session is pushed)
+  oldPrice?: string;
   level?: string;
   maxParticipants?: string; // e.g. "20-25"
   // Who it's for / what you'll be able to do / what to bring
@@ -171,6 +175,15 @@ type Training = {
   notFor?: string[];
   // true hides the "لمن هاد التكوين؟" section (audience + notFor + requirements) but keeps its text in the data
   hideAudience?: boolean;
+  // Leave the training's offer card off /links (the training page still works, e.g. once every session is done)
+  hideOnLinks?: boolean;
+  // Waiting list form on the training page (POST /api/waitlist), e.g. while no session is planned
+  waitlist?: boolean;
+  // Waiting list section texts that replace the generic ones (e.g. "coming soon: recorded course"): a badge above
+  // the intro, the intro itself and the message shown once someone is on the list
+  waitlistBadge?: string;
+  waitlistIntro?: string;
+  waitlistSuccess?: string;
   outcomes?: string[];
   requirements?: string[];
   sessions?: TrainingSession[];

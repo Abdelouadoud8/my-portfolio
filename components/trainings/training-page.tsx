@@ -18,6 +18,8 @@ import SectionNav, { type NavSection } from "@/components/trainings/section-nav"
 import SessionCards from "@/components/trainings/session-cards";
 import StickyRegisterBar from "@/components/trainings/sticky-register-bar";
 import RegistrationDialog from "@/components/trainings/registration-dialog";
+import WaitlistDialog from "@/components/trainings/waitlist-dialog";
+import WaitlistStickyBar from "@/components/trainings/waitlist-sticky-bar";
 import { IconVideoCamera } from "@/components/shared/icons/icon-video-camera";
 import { IconTag } from "@/components/shared/icons/icon-tag";
 import { IconCheckCircle } from "@/components/shared/icons/icon-check-circle";
@@ -116,7 +118,7 @@ export default async function TrainingPageContent({ id, locale }: { id: string; 
     {
       label: t.price,
       value: pushedSession?.price ?? price,
-      oldValue: pushedSession?.oldPrice,
+      oldValue: pushedSession ? pushedSession.oldPrice : training.oldPrice,
       Icon: IconTag,
     },
     // Payment methods replaced the level here (2026-11-25); shown only when the training lists payment methods
@@ -125,6 +127,7 @@ export default async function TrainingPageContent({ id, locale }: { id: string; 
 
   // Right-side navigation (top chips on phones): only the sections this training has
   const sections = [
+    { id: "waitlist", label: tt.waitlist.title, show: !!training.waitlist },
     { id: "sessions", label: tt.sessions, show: sessions.length > 0 },
     { id: "trainer", label: tt.trainer, show: true },
     { id: "reviews", label: tt.reviews, show: feedbackImages.length > 0 || reviews.length > 0 },
@@ -168,9 +171,10 @@ export default async function TrainingPageContent({ id, locale }: { id: string; 
               <span className="flex size-12 shrink-0 items-center justify-center rounded-lg bg-primary-50 text-primary">
                 <IconGraduationCap width={28} height={28} />
               </span>
-              {(training.badge ?? price) && (
+              {/* Only an explicit badge (removed from ai-essentials on 2026-12-24); no fallback to the price text */}
+              {training.badge && (
                 <span className="rounded-full bg-primary-50 px-3 py-1 text-sm font-bold text-primary">
-                  {training.badge ?? price}
+                  {training.badge}
                 </span>
               )}
             </div>
@@ -187,7 +191,10 @@ export default async function TrainingPageContent({ id, locale }: { id: string; 
 
           {/* Key facts */}
           {facts.length > 0 && (
-            <section aria-label={t.keyFacts} className="grid grid-cols-3 gap-3">
+            <section
+              aria-label={t.keyFacts}
+              className={cn("grid gap-3", facts.length === 3 ? "grid-cols-3" : facts.length === 2 ? "grid-cols-2" : "grid-cols-1")}
+            >
               {facts.map(({ label, value, oldValue, Icon }) => (
                 <div
                   key={label}
@@ -211,6 +218,22 @@ export default async function TrainingPageContent({ id, locale }: { id: string; 
           )}
 
           <SectionNav sections={sections} variant="bar" locale={locale} />
+
+          {/* Waiting list (training `waitlist: true`): first, while no session is open */}
+          {training.waitlist && (
+            <section id="waitlist" className="flex scroll-mt-20 flex-col gap-4 lg:scroll-mt-8">
+              <SectionTitle>{tt.waitlist.title}</SectionTitle>
+              <div className="flex flex-col gap-3 rounded-xl border border-primary/30 bg-primary-50/60 p-4 sm:p-5">
+                {training.waitlistBadge && (
+                  <span className="self-start rounded-full bg-primary px-3 py-1 text-sm font-bold text-white">
+                    {training.waitlistBadge}
+                  </span>
+                )}
+                <p className="leading-8 text-neutral-100">{training.waitlistIntro ?? tt.waitlist.intro}</p>
+                <WaitlistDialog trainingId={id} locale={locale} successText={training.waitlistSuccess} />
+              </div>
+            </section>
+          )}
 
           {/* Sessions: horizontal cards (variant="vertical" = cards side by side) */}
           {sessions.length > 0 && (
@@ -451,6 +474,20 @@ export default async function TrainingPageContent({ id, locale }: { id: string; 
           )}
         </div>
       </div>
+
+      {/* No session to book but a waiting list: the bottom bar opens the waiting list popup instead */}
+      {!pushedSession && training.waitlist && (
+        <>
+          <div aria-hidden className="h-20" />
+          <WaitlistStickyBar
+            title={training.waitlistBadge}
+            // Only a real amount ("990 DA"), not a text like "دورة مدفوعة"
+            price={price && /\d/.test(price) ? price : undefined}
+            oldPrice={training.oldPrice}
+            locale={locale}
+          />
+        </>
+      )}
 
       {pushedSession && (
         <>

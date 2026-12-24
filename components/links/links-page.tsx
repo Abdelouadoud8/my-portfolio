@@ -47,10 +47,13 @@ export default async function LinksPageContent({ locale }: { locale: Locale }) {
   const socials = await getVisibleSocials(linksSocials);
   // Each training with its sessions' live seats (from the registration bot once it's set), in the page's language
   const trainingsWithSessions = await Promise.all(
-    trainings.map(async (training) => ({
-      training: localizeTraining(training, locale),
-      sessions: localizeSessions(await withLiveSeats(training), locale),
-    })),
+    // hideOnLinks: the training page still works, only the /links offer card goes
+    trainings
+      .filter((training) => !training.hideOnLinks)
+      .map(async (training) => ({
+        training: localizeTraining(training, locale),
+        sessions: localizeSessions(await withLiveSeats(training), locale),
+      })),
   );
   const mainTraining = trainings[0];
   const textFont = locale === "ar" ? "font-arabic" : "";

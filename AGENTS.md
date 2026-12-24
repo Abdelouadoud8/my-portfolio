@@ -44,7 +44,7 @@ app/
     contact/page.tsx         "/contact": contact info + <ContactForm/>
     testimonials/page.tsx    "/testimonials": testimonial carousel
     projects/[slug]/page.tsx "/projects/:slug": case study, SSG via generateStaticParams from data/portfolio/projects.ts
-    api/send-email/route.ts  POST /api/send-email, the only backend: validated + HTML-escaped contact form via Gmail
+    api/send-email/route.ts  POST /api/send-email: validated + HTML-escaped contact form via Gmail
                              SMTP (nodemailer 9); anti-spam: honeypot `website` field, `startedAt` min 3s,
                              3 msgs/10 min per IP (in-memory)
   blog/                      "/blog": Markdown blog (own layout: BlogHeader + <Footer/>, IBM Plex Sans Arabic as --font-arabic)
@@ -73,6 +73,7 @@ app/
                              /en|fr/services/:id (dynamicParams=false, only "en"/"fr"; Darja keeps the plain URLs).
                              Every route file is thin: the page itself is components/links/links-page.tsx,
                              components/trainings/training-page.tsx, components/services/service-page.tsx ({id, locale}).
+  api/waitlist/route.ts      POST /api/waitlist: training waiting list (see "Training waiting list" below)
   links/page.tsx             "/links": link-in-bio page (no portfolio header, keeps <Footer/>), content from data/links/links.ts
 components/
   portfolio/
@@ -203,7 +204,9 @@ Everything is in `data/links/links.ts`:
   + details (participants, places left, duration = the training's `time`, price; icons; 2×2, one row with fixed
   columns from md up) and a fixed-width button zone from sm up; "vertical": side by side / swipe on phones. Badges on
   the top edge: "-N%" (from oldPrice/price), grey "مكتملة" (seatsLeft 0) or
-  outlined "التسجيل يتفتح قريبا" (no link). The "تسجيل" button only shows when booking is open (the session's
+  outlined "التسجيل يتفتح قريبا" (no link). A session with `done: true` (took place) shows a grey "تمّت" badge, date + time only, no
+  booking (counted as full everywhere). `hideOnLinks: true` on a training removes its offer card from /links (the
+  "منين تحب تبدا؟" row and the training page stay); set on ai-essentials on 2026-12-24 once all 3 sessions were done. The "تسجيل" button only shows when booking is open (the session's
   signupHref, else the Telegram bot for `bookingOpen` sessions when the training has `telegramBot`, else the training's
   signupHref; sessions need a stable `id`); phones also show a greyed "تسجيل" before it opens; click event
   `training-signup-click` {training, location: session-N}.
@@ -249,6 +252,38 @@ texts in `media-kit/build.mjs`, run `./media-kit/render.sh`, commit `public/medi
   language switcher (same page in the other language). Not sticky (the pages' section bar is sticky on phones).
 - The Telegram bot and its messages stay in Darja. The Umami Links tab only counts path `/links`, not `/en|fr/links`.
 - Dev server gotcha: a route folder created while `npm run dev` runs can 404 until its file is touched/saved again.
+
+## Training waiting list (2026-12-24)
+- A training with `waitlist: true` shows a "قائمة الانتظار" section first on its page: title, intro and a
+  button that opens the form in a popup (`components/trainings/waitlist-dialog.tsx`, native <dialog>, form +
+  Turnstile load on the first open, event `training-waitlist-open` {training}; form in `waitlist-form.tsx`):
+  full name, email, WhatsApp/Telegram choice + phone, Cloudflare Turnstile. Texts in `ui[locale].training.waitlist`.
+  Per-training texts `waitlistBadge` / `waitlistIntro` / `waitlistSuccess` (Darja in trainings.ts, EN/FR in
+  translations.ts) replace the generic ones: ai-essentials says "قريبا · دورة مسجّلة" (the course is being filmed
+  and will be sold as a recorded course, 2026-12-24).
+  Event `training-waitlist-submit` {training, status}. While no session can be booked, a bottom bar
+  (`components/trainings/waitlist-sticky-bar.tsx`: waitlistBadge + price when it is an amount, "سجّلني") opens the
+  same popup through the window event `waitlist:open` (`WAITLIST_OPEN_EVENT`); it hides while #waitlist is on screen.
+  `training-waitlist-open` carries {training, location: section | sticky-bar}. ai-essentials has no `platform` any
+  more (recorded course), so the "المكان" fact is hidden; the training's `oldPrice` is struck through in the price fact. Without Turnstile keys the form works with no captcha.
+- `POST /api/waitlist` checks, in order: same Origin as Host (403), body ≤ 4 KB, honeypot `website` (fake success),
+  fill time ≥ 3 s, validation (name letters only, email, phone → digits with optional +, 8-15 digits), known training
+  with `waitlist`, 3 tries / 10 min per IP (in memory), Turnstile siteverify (production also checks action
+  `waitlist` + hostname), then a parameterised insert. Same email twice for a training = silently ignored (never
+  reveals who is on the list). Errors are codes, the form shows the localized text.
+- Storage: `training_bot.waitlist` in the Frankfurt `neondb` (NOT the London Umami DB). Website role `waitlist_web`
+  = INSERT on that table only (no SELECT/UPDATE/DELETE, statement_timeout 5s), created with SQL by
+  `automations/training-bot/setup-waitlist.mjs` (writes WAITLIST_DATABASE_URL, direct host, not the pooler).
+  **Roles created with the Neon API/Console are members of `neon_superuser` and can read/write every table**: create
+  least-privilege roles with SQL instead (the older `training_bot` role is an API role).
+- List it: `node automations/training-bot/waitlist.mjs [trainingId] [--csv]` (owner connection; keep CSV exports in
+  the git-ignored `private/`). `notified_at` column is free for a later "new session" mailing.
+- Env: `WAITLIST_DATABASE_URL` (required on Vercel Production), `NEXT_PUBLIC_TURNSTILE_SITE_KEY` +
+  `TURNSTILE_SECRET_KEY` (optional: the captcha is on only while both are set; Cloudflare test keys are commented out
+  in `.env.local`).
+- **TODO (2026-12-24): the captcha is OFF in production** (no Cloudflare widget yet). Create a free Turnstile widget
+  (Managed, both vercel.app domains), add both keys on Vercel Production, redeploy: no code change needed. No cookies: Turnstile
+  is cookieless and loads only on pages with the form.
 
 ## Analytics (Umami)
 - Page views (incl. client-side navigation) are automatic once the script loads.
@@ -417,6 +452,7 @@ texts in `media-kit/build.mjs`, run `./media-kit/render.sh`, commit `public/medi
   reel cards) turn violet automatically; the blog and portfolio stay red. Accent glows use
   `color-mix(in_srgb,var(--color-primary)_N%,transparent)`, never a hardcoded red rgba, so they follow the theme.
 - Light mode only (dark scheme forced to light).
+- Buttons get `cursor: pointer` from a base rule in app/index.css (Tailwind v4's preflight leaves `default`).
 - Layout container is in `layout.tsx`: `container mx-auto px-8 sm:px-4 lg:px-16 pt-6 pb-24`.
 - Sections on home separated with `flex flex-col gap-32`.
 - Components are default-exported function components, one per file, kebab-case filenames

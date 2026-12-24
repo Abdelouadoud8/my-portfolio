@@ -22,6 +22,11 @@ export const freeResources: FreeResource[] = [
     title: "تحويل أي كتاب إلى كتاب تفاعلي 3D",
     href: "https://app.notion.com/p/41512db82f6a81ec8f30f5c093bca8be",
   },
+  {
+    id: "scholarships",
+    title: "قائمة البلدان و الجامعات التي تعطي منح للدراسة في الخارج",
+    href: "https://abdelouadoudmahdaoui.notion.site/44012db82f6a81c090b1ffd54822ddf4",
+  },
 ];
 
 export const collaboration: CollaborationCta = {
