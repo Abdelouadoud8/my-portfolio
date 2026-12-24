@@ -505,9 +505,12 @@ texts in `media-kit/build.mjs`, run `./media-kit/render.sh`, commit `public/medi
   - Live seats refresh every 6 h (`SEATS_CACHE_SECONDS` = 21600 in lib/training-seats.ts); the lowest fetch revalidate
     sets the page's ISR interval, so /links + the training page (3 languages) rebuild at most every 6 h on traffic.
   - og:image stays the 11 KB `sitePreviewImage` on every page (link-preview bots fetch it on every share).
-- `next` / `eslint-config-next` are pinned to exactly `15.5.27`: 15.5.28 returns 404 (`NoFallbackError`) for every
-  page with `revalidate` + `dynamicParams = false` (all `/blog/<slug>` and `/blog/category/<category>` pages).
-  Before upgrading, run `npm run build && npx next start` and check a blog article returns 200.
+- `next` / `eslint-config-next` are pinned to exactly `15.5.31` (2026-12-24, fixes the critical image-optimizer RCE
+  in <=15.5.27). 15.5.28 returned 404 (`NoFallbackError`) for every page with `revalidate` + `dynamicParams = false`
+  (all `/blog/<slug>` and `/blog/category/<category>` pages); 15.5.31 serves them (tested twice, cached path too) and
+  only logs `NoFallbackError` for unknown URLs, which still 404. Before upgrading, run `npm run build && npx next
+  start` and check every blog article and category returns 200. `overrides` pins `postcss-selector-parser` for
+  `@tailwindcss/typography` (7.2.1: the plugin itself still asks for a vulnerable 6.x); raise it when npm audit flags it.
 
 ## Planned direction (from owner, Sept 2026)
 - ~~Long-retention analytics~~: Umami integrated (code done; hosting = self-hosted Umami on Vercel + free Postgres recommended). `@vercel/analytics` removed 2026-10-23.
